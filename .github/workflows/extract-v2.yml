@@ -1,0 +1,36 @@
+name: Extract and inspect EURO ANIME STUDIO V2
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/extract-v2.yml"
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Verify archive and list contents
+        run: |
+          test -s EURO-ANIME-STUDIO-v2.zip
+          unzip -l EURO-ANIME-STUDIO-v2.zip
+      - name: Extract source
+        run: |
+          rm -rf v2-source
+          mkdir -p v2-source
+          unzip -q EURO-ANIME-STUDIO-v2.zip -d v2-source
+          test -n "$(find v2-source -type f -print -quit)"
+          find v2-source -maxdepth 4 -type f -print | sort
+      - name: Commit extracted source for audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add v2-source
+          if ! git diff --cached --quiet; then
+            git commit -m "Extract EURO ANIME STUDIO V2 source for V3 development"
+            git push
+          fi
