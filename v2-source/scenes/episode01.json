@@ -1,0 +1,31 @@
+{
+  "id": "episode01", "width": 1080, "height": 1920, "fps": 24, "duration": 15, "seed": 11,
+  "fighters": {
+    "kael":    { "face": 1,  "x": -230 },
+    "ravager": { "face": -1, "x": 250 }
+  },
+  "actions": [
+    { "t": 1.60, "by": "ravager", "move": "guard" },
+    { "t": 2.55, "by": "kael", "move": "guard" },
+    { "t": 3.35, "by": "kael", "move": "jab", "result": "blocked" },
+    { "t": 3.92, "by": "kael", "move": "cross", "result": "blocked" },
+    { "t": 4.90, "by": "ravager", "move": "roundhouse", "result": "dodged" },
+    { "t": 6.00, "by": "ravager", "move": "frontKick", "result": "hit" },
+    { "t": 7.10, "by": "kael", "move": "charge", "dur": 1.5 },
+    { "t": 8.75, "by": "kael", "move": "blackStep", "to": 0, "face": 1 },
+    { "t": 9.85, "by": "kael", "move": "voidBlade", "result": "hit" },
+    { "t": 10.90, "by": "kael", "move": "uppercut", "result": "launched" },
+    { "t": 12.10, "by": "ravager", "move": "getup" },
+    { "t": 12.45, "by": "kael", "move": "blast", "result": "launched" }
+  ],
+  "camera": [
+    { "t": 0,    "dur": 1.5,  "focus": "kael",    "zoom": 2.9 },
+    { "t": 1.5,  "dur": 1.0,  "focus": "ravager", "zoom": 3.0 },
+    { "t": 7.55, "dur": 1.15, "focus": "kael",    "zoom": 3.1 }
+  ],
+  "captions": [
+    { "t": 0.15, "dur": 2.2, "text": "LE NÉANT S'ÉVEILLE", "y": 0.84 },
+    { "t": 7.6,  "dur": 1.1, "text": "ÉVEIL DU VIDE", "color": "#c9a2ff", "y": 0.80 },
+    { "t": 14.0, "dur": 1.0, "text": "Abonne-toi pour la suite", "size": 64, "y": 0.84 }
+  ]
+}

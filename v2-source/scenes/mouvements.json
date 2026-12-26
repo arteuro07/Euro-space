@@ -1,0 +1,12 @@
+{
+  "id": "mouvements", "width": 1080, "height": 1920, "fps": 24, "duration": 12, "seed": 3,
+  "fighters": { "kael": { "face": 1, "x": -450 }, "ravager": { "face": -1, "x": 300 } },
+  "actions": [
+    { "t": 0.3, "by": "kael", "move": "walk", "to": -330, "dur": 1.2 },
+    { "t": 2.0, "by": "kael", "move": "run", "to": -200, "dur": 1.0 },
+    { "t": 3.8, "by": "kael", "move": "dash", "to": -80 },
+    { "t": 5.0, "by": "kael", "move": "jump", "height": 260 },
+    { "t": 7.0, "by": "kael", "move": "airKick", "result": "hit" },
+    { "t": 9.5, "by": "kael", "move": "throw", "result": "launched" }
+  ]
+}
