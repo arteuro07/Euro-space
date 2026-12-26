@@ -1,0 +1,43 @@
+name: EURO ANIME STUDIO V3 - V2 baseline validation
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "v2-source/**"
+      - ".github/workflows/validate-v2.yml"
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: v2-source/package-lock.json
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu
+      - name: Install dependencies
+        working-directory: v2-source
+        run: npm ci
+      - name: Run engine tests
+        working-directory: v2-source
+        run: npm test
+      - name: Render episode 01
+        working-directory: v2-source
+        run: node render.mjs scenes/episode01.json
+      - name: Verify MP4
+        working-directory: v2-source
+        run: |
+          test -s out/episode01.mp4 || find out -maxdepth 2 -type f -print
+          VIDEO=$(find out -type f -name '*.mp4' -print -quit)
+          test -n "$VIDEO"
+          ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of json "$VIDEO"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euro-anime-v2-baseline
+          path: v2-source/out/
+          if-no-files-found: error
