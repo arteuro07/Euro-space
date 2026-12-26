@@ -1,0 +1,36 @@
+name: Test extracted anime engine
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/test-engine.yml"
+      - ".github/workflows/trigger-engine-test.txt"
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extracted-engine/package-lock.json
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install engine dependencies
+        working-directory: extracted-engine
+        run: npm ci
+      - name: Render demo scene
+        working-directory: extracted-engine
+        run: node engine.mjs scenes/scene.json
+      - name: Verify generated video
+        working-directory: extracted-engine
+        run: ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,r_frame_rate -of json demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: euro-anime-engine-demo
+          path: extracted-engine/demo.mp4
+          if-no-files-found: error
