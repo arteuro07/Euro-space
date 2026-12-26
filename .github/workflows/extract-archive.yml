@@ -4,6 +4,7 @@ on:
     paths:
       - "EURO-ANIME-STUDIO-noyau (1).zip"
       - ".github/workflows/extract-archive.yml"
+      - ".github/workflows/trigger-extract.txt"
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +17,7 @@ jobs:
         run: |
           mkdir -p extracted-engine
           unzip -o "EURO-ANIME-STUDIO-noyau (1).zip" -d extracted-engine
-          find extracted-engine -type f -maxdepth 5 -print
+          find extracted-engine -maxdepth 5 -type f -print
       - name: Commit extracted source for inspection
         run: |
           git config user.name "github-actions[bot]"
