@@ -1,0 +1,19 @@
+# A placer dans .github/workflows/render.yml  (non testé sur ton dépôt)
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      scene: { description: "Fichier scene", default: "scenes/scene.json" }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm ci
+      - env: { SCENE: "${{ inputs.scene }}" }
+        run: node engine.mjs "$SCENE"
+      - uses: actions/upload-artifact@v4
+        with: { name: video, path: "*.mp4" }
