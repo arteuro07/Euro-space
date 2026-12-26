@@ -1,0 +1,36 @@
+name: Create anime engine visual preview
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/preview-engine.yml"
+      - ".github/workflows/trigger-preview.txt"
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - working-directory: extracted-engine
+        run: npm ci
+      - working-directory: extracted-engine
+        run: node engine.mjs scenes/scene.json
+      - name: Build contact sheet
+        working-directory: extracted-engine
+        run: |
+          mkdir -p ../preview
+          ffmpeg -y -i demo.mp4 -vf "fps=1,scale=270:-1,tile=2x2" -frames:v 1 ../preview/engine-contact-sheet.jpg
+      - name: Commit preview
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/engine-contact-sheet.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Add rendered anime engine contact sheet"
+            git push
+          fi
